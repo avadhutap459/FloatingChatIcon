@@ -51,8 +51,12 @@
     <!-- Floating Chat SDK -->
     <script
         src="../chat-widget-sdk/dist/chat-widget.min.js"
+         data-session-id="@Model.SessionId"
+        data-name-of-person="@Model.NameOfPerson"
+        data-name-of-person-id="@Model.NameOfPersonId"
         data-position="right"
-        data-primary-color="#2563eb">
+        data-primary-color="#2563eb"
+        async>
     </script>
 
 </body>
