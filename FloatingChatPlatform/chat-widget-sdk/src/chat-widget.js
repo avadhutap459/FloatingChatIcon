@@ -13,8 +13,22 @@
 
     if (!script) {
         console.error("Floating Chat SDK: Script not found.");
+        window.__FLOATING_CHAT_INITIALIZED__ = false;
         return;
     }
+
+    // ==========================================
+    // Read parameters from parent website
+    // ==========================================
+
+    const sessionId =
+        script.getAttribute("data-session-id") || "";
+
+    const nameOfPerson =
+        script.getAttribute("data-name-of-person") || "";
+
+    const nameOfPersonId =
+        script.getAttribute("data-name-of-person-id") || "";
 
     const position =
         script.getAttribute("data-position") || "right";
@@ -22,7 +36,12 @@
     const primaryColor =
         script.getAttribute("data-primary-color") || "#2563eb";
 
+    // ==========================================
+    // Validate position
+    // ==========================================
+
     if (!["left", "right"].includes(position)) {
+
         console.error(
             "Floating Chat SDK: position must be left or right."
         );
@@ -31,7 +50,10 @@
         return;
     }
 
+    // ==========================================
     // Create container
+    // ==========================================
+
     const container = document.createElement("div");
 
     container.id = "floating-chat-container";
@@ -47,12 +69,18 @@
 
     document.body.appendChild(container);
 
+    // ==========================================
     // Shadow DOM to isolate widget styles
+    // ==========================================
+
     const shadow = container.attachShadow({
         mode: "closed"
     });
 
+    // ==========================================
     // Widget CSS
+    // ==========================================
+
     const style = document.createElement("style");
 
     style.textContent = `
@@ -95,7 +123,10 @@
 
     shadow.appendChild(style);
 
+    // ==========================================
     // Create floating button
+    // ==========================================
+
     const button = document.createElement("button");
 
     button.type = "button";
@@ -112,11 +143,18 @@
 
     shadow.appendChild(button);
 
+    // ==========================================
     // Click event
+    // ==========================================
+
     button.addEventListener("click", function () {
 
+        // Display parent application parameters
         window.alert(
-            "Hello! Welcome to Customer Support. How can we help you?"
+            "Hello! Welcome to Customer Support." +
+            "\n\nSession ID: " + sessionId +
+            "\nName: " + nameOfPerson +
+            "\nPerson ID: " + nameOfPersonId
         );
 
     });
